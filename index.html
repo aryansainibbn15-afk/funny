@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Arun Saini — Official Legend Page</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{
+  background:linear-gradient(135deg,#000,#1a1a1a);
+  color:#fff;
+  text-align:center;
+}
+header{padding:50px 20px}
+h1{font-size:3rem;color:#ff4081}
+.subtitle{margin-top:10px;font-size:18px;color:#ccc}
+
+.memes{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+  padding:40px 10%;
+}
+.memes img{
+  width:100%;
+  border-radius:12px;
+}
+
+.section{
+  margin:50px auto;
+  max-width:800px;
+  font-size:20px;
+  line-height:1.6;
+}
+
+.chatbox{
+  width:90%;
+  max-width:600px;
+  margin:40px auto;
+  background:#111;
+  border-radius:10px;
+  padding:20px;
+  box-shadow:0 0 20px #ff4081;
+}
+.messages{
+  height:250px;
+  overflow-y:auto;
+  text-align:left;
+  margin-bottom:10px;
+  font-size:14px;
+}
+.input-area{
+  display:flex;
+}
+input{
+  flex:1;
+  padding:10px;
+  border:none;
+  border-radius:5px 0 0 5px;
+}
+button{
+  padding:10px 20px;
+  border:none;
+  background:#ff4081;
+  color:#fff;
+  border-radius:0 5px 5px 0;
+  cursor:pointer;
+}
+
+footer{
+  margin:40px;
+  color:#aaa;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Happy Birthday Arun Saini 🎂🔥</h1>
+  <div class="subtitle">A website created specially because WhatsApp message was too small for this legend</div>
+</header>
+
+<div class="section">
+  Arun, you are officially one year older,  
+  still acting like you discovered the internet yesterday. 🤣  
+  So I made you a WEBSITE instead of a message.
+</div>
+
+<section class="memes">
+  <img src="https://i.imgflip.com/30b1gx.jpg">
+  <img src="https://i.imgflip.com/1bij.jpg">
+  <img src="https://i.imgflip.com/4t0m5.jpg">
+  <img src="https://i.imgflip.com/26am.jpg">
+</section>
+
+<div class="section">
+  Now the best part… talk to your personal AI assistant below.  
+  But be careful — it knows you very well 😏
+</div>
+
+<div class="chatbox">
+  <div class="messages" id="messages"></div>
+  <div class="input-area">
+    <input type="text" id="userInput" placeholder="Say something Arun...">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<footer>
+  Made with too much effort by your friend ❤️
+</footer>
+
+<script>
+const messages = document.getElementById("messages");
+
+function addMessage(text, sender){
+  const msg = document.createElement("div");
+  msg.innerHTML = "<b>" + sender + ":</b> " + text;
+  messages.appendChild(msg);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function sarcasticReply(input){
+  input = input.toLowerCase();
+
+  if(input.includes("hi") || input.includes("hello"))
+    return "Oh wow, Arun knows greetings. Proud moment.";
+  if(input.includes("how are you"))
+    return "Better than you after seeing your hairstyle.";
+  if(input.includes("birthday"))
+    return "Yes, yes. The world is celebrating you getting older.";
+  if(input.includes("handsome"))
+    return "Confidence level: Unreal. Reality level: Different story.";
+  if(input.includes("friend"))
+    return "You are lucky to have a friend who made this website.";
+  if(input.includes("love"))
+    return "Calm down. This is a birthday site, not a proposal.";
+  
+  return "I don't understand, but knowing you, it was probably nonsense.";
+}
+
+function sendMessage(){
+  const input = document.getElementById("userInput");
+  if(!input.value) return;
+
+  addMessage(input.value, "Arun");
+  const reply = sarcasticReply(input.value);
+  setTimeout(()=> addMessage(reply, "AI"), 500);
+
+  input.value = "";
+}
+</script>
+
+</body>
+</html>
